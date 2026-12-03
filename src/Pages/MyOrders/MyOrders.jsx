@@ -69,8 +69,8 @@ function MyOrders() {
                   <h3>Order #{order.id}</h3>
                   {dateStr && <span className="order-date">{dateStr}</span>}
                 </div>
-                <span className="order-status-badge">
-                  {order.status || "Confirmed"}
+                <span className={`order-status-badge ${(order.status || "Pending").toLowerCase()}`}>
+                  {order.status || "Pending"}
                 </span>
               </div>
 

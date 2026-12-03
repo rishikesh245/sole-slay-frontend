@@ -45,3 +45,17 @@ export const getAllOrdersAdmin = () => {
         }
     });
 };
+
+export const updateOrderStatusAdmin = (orderId, status) => {
+    const token = localStorage.getItem("token");
+
+    return axios.put(
+        `${API_URL}/admin/${orderId}/status`,
+        { status },
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+};

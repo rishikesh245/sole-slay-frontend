@@ -8,6 +8,7 @@ import {
   FaUser,
   FaShoePrints,
   FaBars,
+  FaThLarge,
 } from "react-icons/fa";
 
 function Navbar({
@@ -52,6 +53,11 @@ function Navbar({
     navigate("/");
   };
 
+  // If in Admin panel, hide consumer navbar (Admin has its own dedicated luxury header and sidebar)
+  if (location.pathname.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <nav className="navbar">
       {/* LEFT */}
@@ -65,7 +71,7 @@ function Navbar({
           <FaBars />
         </button>
 
-        <Link to={isAdmin ? "/admin/dashboard" : "/"} className="logo-link">
+        <Link to="/" className="logo-link">
           <div className="logo">
             <FaShoePrints className="logo-icon" />
             <h1>𝕊𝕆𝕃𝔼 𝕊𝕃𝔸𝕐</h1>
@@ -75,63 +81,60 @@ function Navbar({
 
       {/* CENTER */}
       <div className="navbar-center">
-        {isAdmin ? (
-          <>
-            <Link to="/admin/products" className="nav-item">
-              Products
-            </Link>
-            <Link to="/admin/dashboard" className="nav-item">
-              Dashboard
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link to="/" className="nav-item">
-              Home
-            </Link>
+        <Link to="/" className="nav-item">
+          Home
+        </Link>
 
-            <Link to="/shop" className="nav-item">
-              Shop
-            </Link>
+        <Link to="/shop" className="nav-item">
+          Shop
+        </Link>
 
-            <Link to="/my-orders" className="nav-item">
-              My Orders
-            </Link>
+        <Link to="/my-orders" className="nav-item">
+          My Orders
+        </Link>
 
-            <div className="search-box">
-              <FaSearch className="search-icon" />
-              <input
-                type="text"
-                placeholder="Search products in real time..."
-                value={searchTerm}
-                onChange={handleSearchChange}
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  className="search-clear-btn"
-                  onClick={() => setSearchTerm("")}
-                  title="Clear search"
-                >
-                  ×
-                </button>
-              )}
-            </div>
-          </>
-        )}
+        <div className="search-box">
+          <FaSearch className="search-icon" />
+          <input
+            type="text"
+            placeholder="Search products in real time..."
+            value={searchTerm}
+            onChange={handleSearchChange}
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              className="search-clear-btn"
+              onClick={() => setSearchTerm("")}
+              title="Clear search"
+            >
+              ×
+            </button>
+          )}
+        </div>
       </div>
 
       {/* RIGHT */}
       <div className="navbar-actions">
-        {/* CART WITH REAL-TIME BADGE */}
-        {!isAdmin && (
-          <Link to="/cart" className="cart-link" aria-label="Shopping Cart">
-            <div className="cart-icon">
-              <FaShoppingCart />
-              {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
-            </div>
+        {/* RETURN TO ADMIN DASHBOARD (When admin is viewing the store) */}
+        {isAdmin && (
+          <Link
+            to="/admin/dashboard"
+            className="nav-admin-dashboard-btn"
+            title="Return to Admin Dashboard"
+          >
+            <FaThLarge className="nav-admin-dashboard-icon" />
+            <span>Dashboard</span>
           </Link>
         )}
+
+        {/* CART WITH REAL-TIME BADGE */}
+        <Link to="/cart" className="cart-link" aria-label="Shopping Cart">
+          <div className="cart-icon">
+            <FaShoppingCart />
+            {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+          </div>
+        </Link>
 
         {/* USER PROFILE & DROPDOWN */}
         {user ? (
@@ -152,6 +155,24 @@ function Navbar({
                   <FaUser />
                   <span>{user.name}</span>
                 </div>
+                {isAdmin && (
+                  <Link
+                    to="/admin/dashboard"
+                    className="dropdown-admin-link"
+                    onClick={() => setUserMenuOpen(false)}
+                    style={{
+                      color: "#ea580c",
+                      fontWeight: "600",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "10px 14px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    👑 Admin Dashboard
+                  </Link>
+                )}
                 <button type="button" onClick={handleLogout}>
                   ↪ Logout
                 </button>

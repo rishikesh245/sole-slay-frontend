@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth, useProducts, useUI } from "../../Context/Context.jsx";
 
 function Sidebar({
@@ -13,7 +13,13 @@ function Sidebar({
   onClearFilters: propOnClearFilters,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { logout, isAdmin } = useAuth();
+
+  // Hide customer filter sidebar when inside Admin panel
+  if (location.pathname.startsWith("/admin")) {
+    return null;
+  }
   const { sidebarOpen: storeSidebarOpen, setSidebarOpen: setStoreSidebarOpen } =
     useUI();
   const {
@@ -55,12 +61,6 @@ function Sidebar({
     storeClearFilters();
   };
 
-  const handleLogout = () => {
-    logout();
-    closeSidebar();
-    navigate("/");
-  };
-
   return (
     <>
       {/* DARK OVERLAY */}
@@ -69,55 +69,25 @@ function Sidebar({
         onClick={closeSidebar}
       ></div>
 
-      {/* SIDEBAR DRAWER */}
+      {/* SIDEBAR DRAWER - ALWAYS CUSTOMER FILTER SIDEBAR */}
       <aside className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
-        {isAdmin ? (
-          <div className="admin-sidebar">
-            <h3>Admin Panel</h3>
-            <button
-              onClick={() => {
-                navigate("/admin/dashboard");
-                closeSidebar();
-              }}
-            >
-              📊 Dashboard
-            </button>
-            <button
-              onClick={() => {
-                navigate("/admin/products");
-                closeSidebar();
-              }}
-            >
-                👟 Products
-            </button>
-            <button
-              onClick={() => {
-                navigate("/admin/add-product");
-                closeSidebar();
-              }}
-            >
-              ➕ Add Product
-            </button>
-            <button onClick={handleLogout}>🚪 Logout</button>
-          </div>
-        ) : (
-          <div>
-            {/* HEADER */}
-            <div className="sidebar-header">
-              <div>
-                <h2>Shop & Filter</h2>
-                <p>Find your perfect pair in real time</p>
-              </div>
-
-              <button
-                type="button"
-                className="close-button"
-                onClick={closeSidebar}
-                aria-label="Close filters"
-              >
-                ×
-              </button>
+        <div>
+          {/* HEADER */}
+          <div className="sidebar-header">
+            <div>
+              <h2>Shop & Filter</h2>
+              <p>Find your perfect pair in real time</p>
             </div>
+
+            <button
+              type="button"
+              className="close-button"
+              onClick={closeSidebar}
+              aria-label="Close filters"
+            >
+              ×
+            </button>
+          </div>
 
             {/* CATEGORY */}
             <div className="filter-section">
@@ -274,7 +244,6 @@ function Sidebar({
               Clear Filters
             </button>
           </div>
-        )}
       </aside>
     </>
   );

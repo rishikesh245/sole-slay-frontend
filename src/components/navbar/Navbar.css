@@ -341,6 +341,46 @@
     border-color: #f97316;
 }
 
+/* =========================================
+   RETURN TO ADMIN DASHBOARD PILL BUTTON
+========================================= */
+
+.nav-admin-dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #ff7a18 0%, #ff5200 100%);
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 15px;
+    border-radius: 9999px;
+    box-shadow: 0 2px 10px rgba(255, 82, 0, 0.35);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.nav-admin-dashboard-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(255, 82, 0, 0.45);
+    background: linear-gradient(135deg, #ff8c33 0%, #ff6214 100%);
+    color: #ffffff !important;
+}
+
+.nav-admin-dashboard-icon {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .nav-admin-dashboard-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+}
+
 
 /* =========================================
    TABLET
@@ -721,23 +761,23 @@
 }
 
 .login-success-popup {
-  position: fixed;
-  top: 70px;
-  right: 20px;
-  left: auto;
-  transform: none;
-  z-index: 3000;
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    z-index: 3000;
 
-  padding: 10px 16px;
+    padding: 10px 16px;
 
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #c8e6c9;
-  border-radius: 8px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
 }

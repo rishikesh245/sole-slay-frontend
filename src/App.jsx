@@ -1,6 +1,6 @@
 import "./App.css";
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Navbar from "./components/navbar/Navbar";
@@ -19,6 +19,7 @@ const Cart = lazy(() => import("./components/Cart/Cart"));
 const Checkout = lazy(() => import("./Pages/Checkout/Checkout"));
 const OrderSuccess = lazy(() => import("./Pages/OrderSuccess/OrderSuccess"));
 const MyOrders = lazy(() => import("./Pages/MyOrders/MyOrders"));
+const AdminLayout = lazy(() => import("./Pages/Admin/AdminLayout"));
 const Addproduct = lazy(() => import("./Pages/Admin/AddProduct"));
 const EditProduct = lazy(() => import("./Pages/Admin/EditProduct"));
 const AdminProducts = lazy(() => import("./Pages/Admin/AdminProducts"));
@@ -62,39 +63,22 @@ function App() {
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/product/:id" element={<ProductDetails />} />
 
-          {/* Admin Protected Routes */}
+          {/* Admin Protected Routes with Luxury Admin Layout */}
           <Route
-            path="/admin/dashboard"
+            path="/admin"
             element={
               <ProtectedRoute user={user}>
-                <Dashboard />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/admin/add-product"
-            element={
-              <ProtectedRoute user={user}>
-                <Addproduct />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/edit-product/:id"
-            element={
-              <ProtectedRoute user={user}>
-                <EditProduct />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/products"
-            element={
-              <ProtectedRoute user={user}>
-                <AdminProducts />
-              </ProtectedRoute>
-            }
-          />
+          >
+            <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="add-product" element={<Addproduct />} />
+            <Route path="edit-product/:id" element={<EditProduct />} />
+            <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+          </Route>
         </Routes>
       </Suspense>
 

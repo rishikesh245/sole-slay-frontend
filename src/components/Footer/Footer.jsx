@@ -1,5 +1,5 @@
 import "./Footer.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useProducts } from "../../Context/Context";
 import {
   FaShoePrints,
@@ -10,7 +10,13 @@ import {
 
 function Footer() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { setCategory, setSubcategory, clearFilters } = useProducts();
+
+  // Hide customer footer when viewing Admin panel
+  if (location.pathname.startsWith("/admin")) {
+    return null;
+  }
 
   const handleShopFilter = (cat, subcat = "") => {
     setCategory(cat);

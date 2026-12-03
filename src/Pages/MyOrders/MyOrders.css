@@ -47,6 +47,33 @@
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 20px;
+  display: inline-block;
+  text-transform: capitalize;
+}
+
+.order-status-badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.order-status-badge.confirmed {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.order-status-badge.shipped {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.order-status-badge.delivered {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.order-status-badge.cancelled {
+  background: #fef2f2;
+  color: #dc2626;
 }
 
 .order-items {
