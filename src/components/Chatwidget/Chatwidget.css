@@ -1,0 +1,130 @@
+
+.customer-chat-widget {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+}
+
+.chat-toggle {
+  float: right;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #171717;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.customer-chat-box {
+  width: 340px;
+  height: 450px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 30px #0002;
+}
+
+.customer-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  background: #171717;
+  color: white;
+}
+
+.customer-chat-header strong,
+.customer-chat-header small {
+  display: block;
+}
+
+.customer-chat-header small {
+  margin-top: 4px;
+  color: #ccc;
+}
+
+.customer-chat-header button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.customer-chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f8f8f8;
+}
+
+.customer-message,
+.admin-message {
+  max-width: 80%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.customer-message {
+  align-self: flex-end;
+  background: #171717;
+  color: white;
+}
+
+.admin-message {
+  align-self: flex-start;
+  background: white;
+  color: #222;
+  border: 1px solid #eee;
+}
+
+.customer-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+.customer-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.customer-chat-form button {
+  padding: 0 15px;
+  border: none;
+  border-radius: 7px;
+  background: #171717;
+  color: white;
+  cursor: pointer;
+}
+
+.customer-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 450px) {
+  .customer-chat-box {
+    width: calc(100vw - 30px);
+  }
+
+  .customer-chat-widget {
+    right: 15px;
+    bottom: 15px;
+  }
+}
