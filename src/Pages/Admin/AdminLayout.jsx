@@ -23,6 +23,7 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaCheckCircle,
+  FaComments,
 } from "react-icons/fa";
 
 import sidebarSneakerImg from "../../assets/image/admin/sidebar-sneaker.png";
@@ -264,6 +265,18 @@ export default function AdminLayout() {
               </div>
               <span className="admin-nav-label">Customers</span>
             </button>
+
+            <Link
+             to="/admin/chat"
+            className={`admin-nav-item ${
+            isCurrent("/admin/chat") ? "active" : ""
+            }`}
+            >
+            <div className="admin-nav-icon">
+              <FaComments />
+            </div>
+            <span className="admin-nav-label">Customer Chat</span>
+            </Link>
 
             <button
               type="button"
