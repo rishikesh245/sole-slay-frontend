@@ -217,3 +217,34 @@
     min-width: 65px;
   }
 }
+
+
+.admin-chat-status {
+  font-size: 12px;
+  padding: 6px 12px;
+  opacity: 0.8;
+}
+
+.admin-chat-error {
+  color: #dc2626;
+  background: #fff1f2;
+  padding: 8px 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-chat-reconnect {
+  margin: 8px 12px;
+  padding: 6px 12px;
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.admin-reply-form button:disabled,
+.customer-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

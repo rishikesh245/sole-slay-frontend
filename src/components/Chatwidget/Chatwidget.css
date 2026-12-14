@@ -128,3 +128,30 @@
     bottom: 15px;
   }
 }
+
+
+.chat-error {
+  padding: 8px 12px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.chat-error button {
+  display: block;
+  margin: 6px auto 0;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
+}
+
+.customer-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
