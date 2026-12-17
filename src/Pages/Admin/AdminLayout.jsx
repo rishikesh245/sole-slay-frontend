@@ -1,5 +1,6 @@
-import { useState, useEffect, createContext, useContext } from "react";
+import { useState, useEffect,useCallback, createContext, useContext } from "react";
 import { Link, useNavigate, useLocation, Outlet } from "react-router-dom";
+import useNotifications from "./useNotifications";
 import { useAuth, useToast } from "../../Context/Context";
 import {
   getAdminStats,
@@ -17,12 +18,10 @@ import {
   FaSearch,
   FaBell,
   FaCrown,
-  FaPlus,
   FaTimes,
   FaStore,
   FaSignOutAlt,
   FaChevronDown,
-  FaCheckCircle,
   FaComments,
 } from "react-icons/fa";
 
@@ -35,7 +34,7 @@ const AdminContext = createContext(null);
 export const useAdmin = () => useContext(AdminContext);
 
 export default function AdminLayout() {
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -64,7 +63,7 @@ export default function AdminLayout() {
   const [allOrders, setAllOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
 
-  const fetchStats = async () => {
+  const fetchStats = useCallback(async () => {
     try {
       const res = await getAdminStats();
       if (res && res.data) {
@@ -75,11 +74,56 @@ export default function AdminLayout() {
     } finally {
       setStatsLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchStats();
   }, []);
+
+useEffect(() => {
+
+    fetchStats(); 
+}, [fetchStats]);
+
+// Real-time admin order notifications.
+const {
+  notifications,
+  unreadCount,
+  connected,
+  loading: notificationsLoading,
+  error: notificationError,
+  soundEnabled,
+  enableSound,
+  markAsRead,
+  markAllAsRead,
+  reconnect,
+} = useNotifications(
+  user?.role === "admin" ? token : "",
+  (notification) => {
+    // Display existing Sole Slay toast.
+    showToast(notification.message, "success", 5000);
+
+    // Refresh dashboard statistics.
+    fetchStats();
+
+    // Refresh order data if an associated modal is open.
+    if (showOrdersModal || showCustomersModal) {
+      getAllOrdersAdmin()
+        .then((res) => {
+          setAllOrders(res.data || []);
+        })
+        .catch((err) => {
+          console.error("LIVE ORDER REFRESH ERROR:", err);
+        });
+    }
+  }
+);
+
+// Access connected AFTER initializing the hook.
+  useEffect(() => {
+    if (connected) {
+    fetchStats();
+    }
+  }, [connected, fetchStats]);
+
+
+
 
   const openOrdersModal = () => {
     setShowOrdersModal(true);
@@ -352,42 +396,136 @@ export default function AdminLayout() {
             </div>
 
             <div className="admin-header-right">
-              {/* NOTIFICATIONS */}
-              <div className="admin-header-action-wrapper">
-                <button
-                  type="button"
-                  className="admin-icon-btn admin-notification-btn"
-                  onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  aria-label="Notifications"
-                >
-                  <FaBell />
-                  <span className="admin-notification-indicator"></span>
-                </button>
 
-                {notificationsOpen && (
-                  <div className="admin-dropdown-menu admin-notifications-dropdown">
-                    <div className="admin-dropdown-title">Notifications</div>
-                    <div className="admin-notification-item unread">
-                      <FaCheckCircle className="notif-check" />
-                      <div>
-                        <strong>Real-time store active</strong>
-                        <p>Inventory and database connected.</p>
-                        <small>Just now</small>
-                      </div>
-                    </div>
-                    {stats.orderCount > 0 && (
-                      <div className="admin-notification-item">
-                        <FaShoppingCart className="notif-cart" />
-                        <div>
-                          <strong>{stats.orderCount} Orders logged</strong>
-                          <p>Customer checkout tracking enabled.</p>
-                          <small>Today</small>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
+              {/* NOTIFICATIONS */}
+
+
+<div className="admin-header-action-wrapper">
+  <button
+    type="button"
+    className="admin-icon-btn admin-notification-btn"
+    onClick={() => setNotificationsOpen((prev) => !prev)}
+    aria-label={`Notifications, ${unreadCount} unread`}
+    aria-expanded={notificationsOpen}
+    title="Notifications"
+  >
+    <FaBell />
+
+    {unreadCount > 0 && (
+      <span className="admin-notification-count">
+        {unreadCount > 99 ? "99+" : unreadCount}
+      </span>
+    )}
+  </button>
+
+  {notificationsOpen && (
+    <div className="admin-dropdown-menu admin-notifications-dropdown">
+
+      {/* Notification header */}
+      <div className="admin-dropdown-title">
+        Notifications ({unreadCount})
+      </div>
+
+      {/* Connection status */}
+      <div className="admin-notification-status">
+        <span
+          className={`notification-status-dot ${
+            connected ? "online" : "offline"
+          }`}
+        />
+
+        <span>
+          {connected ? "Live notifications" : "Disconnected"}
+        </span>
+
+        {!connected && (
+          <button type="button" onClick={reconnect}>
+            Reconnect
+          </button>
+        )}
+      </div>
+
+      {/* Notification actions */}
+      <div className="admin-notification-actions">
+        <button
+          type="button"
+          onClick={markAllAsRead}
+          disabled={unreadCount === 0}
+        >
+          Mark all as read
+        </button>
+
+        <button
+          type="button"
+          onClick={enableSound}
+          disabled={soundEnabled}
+        >
+          {soundEnabled ? "Sound enabled" : "Enable sound"}
+        </button>
+      </div>
+
+      {/* Error message */}
+      {notificationError && (
+        <p className="admin-notification-error">
+          {notificationError}
+        </p>
+      )}
+
+      {/* Notification history */}
+      <div className="admin-notification-list">
+
+        {notificationsLoading ? (
+          <p className="admin-notification-empty">
+            Loading notifications...
+          </p>
+        ) : notifications.length === 0 ? (
+          <div className="admin-notification-empty">
+            <FaBell />
+            <p>No notifications yet</p>
+            <small>New customer orders will appear here.</small>
+          </div>
+        ) : (
+          notifications.map((notification) => (
+            <button
+              type="button"
+              key={notification.id}
+              className={`admin-notification-item ${
+                !notification.isRead ? "unread" : ""
+              }`}
+              onClick={() => {
+                if (!notification.isRead) {
+                  markAsRead(notification.id);
+                }
+
+                setNotificationsOpen(false);
+                openOrdersModal();
+              }}
+            >
+              <FaShoppingCart className="notif-cart" />
+
+              <div className="admin-notification-content">
+                <strong>{notification.title}</strong>
+
+                <p>{notification.message}</p>
+
+                <small>
+                  {new Date(
+                    notification.createdAt
+                  ).toLocaleString("en-IN")}
+                </small>
               </div>
+
+              {!notification.isRead && (
+                <span className="admin-notification-unread-dot" />
+              )}
+            </button>
+          ))
+        )}
+      </div>
+    </div>
+  )}
+</div>
+
 
               {/* ADMIN USER PROFILE */}
               <div className="admin-profile-container">
